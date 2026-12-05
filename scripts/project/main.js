@@ -1,3 +1,14 @@
+// 一打開連結就從「場景 1」（植子歷險記標題頁）開始
+const START_LAYOUT = "場景 1";
+runOnStartup(async runtime =>
+{
+    runtime.addEventListener("beforeprojectstart", () =>
+    {
+        if (runtime.layout.name !== START_LAYOUT)
+            runtime.goToLayout(START_LAYOUT);
+    });
+});
+
 runOnStartup(async runtime =>
 {
     runtime.addEventListener("beforeprojectstart", () =>

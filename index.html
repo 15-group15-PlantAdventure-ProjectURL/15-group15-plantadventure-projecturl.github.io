@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-	<title>0424</title>
+	<title>植子歷險記</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
 	
 	<!-- Made with Construct, the game and app creator :: https://www.construct.net -->
@@ -23,6 +23,27 @@
 </head> 
  
 <body>
+<!-- 點一下開始：瀏覽器規定第一次點擊前不能播放聲音，這層讓第一下點擊就同時開始遊戲與音樂 -->
+<style>
+#tapToStart{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:linear-gradient(#bfe3f5,#e3f2d9);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;color:#2f6b2f;cursor:pointer;user-select:none;-webkit-user-select:none}
+#tapToStart h1{font-size:clamp(36px,8vw,80px);margin:0 0 .4em;letter-spacing:.15em}
+#tapToStart p{font-size:clamp(18px,3.5vw,28px);margin:0;padding:.5em 1.4em;border-radius:999px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:tapPulse 1.4s ease-in-out infinite}
+@keyframes tapPulse{50%{transform:scale(1.06)}}
+</style>
+<div id="tapToStart" role="button" aria-label="點一下開始"><h1>植子歷險記</h1><p>🔊 點一下開始</p></div>
+<script>
+(function(){
+	var el=document.getElementById("tapToStart");
+	function hide(){ if(el){ el.remove(); el=null; } }
+	// 瀏覽器若允許自動播放（例如之前造訪過），就直接開始，不顯示提示
+	try{
+		if(navigator.getAutoplayPolicy && navigator.getAutoplayPolicy("audiocontext")==="allowed") hide();
+	}catch(e){}
+	// 第一下點擊／觸控／按鍵：解除瀏覽器的聲音限制，遊戲與音樂一起開始
+	["pointerdown","touchend","keydown"].forEach(function(t){ document.addEventListener(t,hide,{once:true,capture:true}); });
+})();
+</script>
 
 	
 
